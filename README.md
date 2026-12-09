@@ -14,9 +14,9 @@ The workflow also runs on pushes to `main` and pull requests. It checks shell an
 
 Click a preview to view the full-size screenshot.
 
-| Options | Popup |
+| Popup | Options |
 | --- | --- |
-| <a href="img/options.png"><img src="img/options.png" alt="Options page" width="320"></a> | <a href="img/popup.png"><img src="img/popup.png" alt="Add-on popup" width="320"></a> |
+| <a href="img/popup.png"><img src="img/popup.png" alt="Add-on popup" width="320"></a> | <a href="img/options.png"><img src="img/options.png" alt="Options page" width="320"></a> |
 
 ## Load in Firefox
 
