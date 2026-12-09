@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printables Thing Collector settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 620px; margin: 32px auto; padding: 0 18px; font: 15px sans-serif; background: Canvas; color: CanvasText; }
+    label { display: block; margin: 18px 0 5px; font-weight: 600; }
+    input { box-sizing: border-box; width: 100%; max-width: 360px; padding: 8px; }
+    input[type="number"] { width: 6em; max-width: 100%; padding: 7px 5px; }
+    #run-target { width: 9em; }
+    input[type="checkbox"] { width: auto; max-width: none; padding: 0; }
+    input[type="radio"] { width: auto; max-width: none; padding: 0; }
+    small { display: block; max-width: 520px; color: GrayText; margin-top: 5px; line-height: 1.4; }
+    button { margin-top: 20px; padding: 8px 14px; }
+    #status { margin-left: 12px; }
+    fieldset { border: 1px solid GrayText; border-radius: 8px; padding: 10px 14px; margin: 18px 0; }
+    .row { display: flex; gap: 18px; flex-wrap: wrap; }
+    .row > div { flex: 0 1 150px; }
+    .run-target-field { flex-basis: 260px !important; }
+    .run-target-field label { white-space: nowrap; }
+    .check-label { margin: 6px 0; font-weight: 400; }
+    .icon-color-example { display: inline-flex; align-items: center; gap: 5px; margin: 3px 8px 3px 0; }
+    .icon-color-example img { width: 22px; height: 22px; vertical-align: middle; }
+    .pace-presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; margin: 8px 0 2px; }
+    .pace-presets::before { content: ""; position: absolute; z-index: 0; top: 21px; left: 12.5%; right: 12.5%; border-top: 2px solid GrayText; }
+    .pace-preset { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; margin: 0; padding: 2px 3px; border: 0; background: Canvas; color: CanvasText; cursor: pointer; }
+    .pace-icon { font-size: 30px; line-height: 38px; padding: 0 5px; background: Canvas; }
+    .pace-name { font-size: 13px; font-weight: 600; text-align: center; }
+    .pace-timing { font-size: 11px; color: GrayText; text-align: center; }
+    .pace-preset:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; border-radius: 5px; }
+    .file-type-description { margin-left: 5px; color: GrayText; font-size: 12px; font-weight: 400; }
+  </style>
+</head>
+<body>
+  <h1>Printables Thing Collector settings</h1>
+  <fieldset>
+    <legend><strong>Run plan</strong></legend>
+    <div class="row">
+      <div class="run-target-field">
+        <label for="run-target">Models to save per run</label>
+        <input id="run-target" type="number" min="1" max="10000" step="1" value="10">
+      </div>
+      <div>
+        <label for="bin-count">Number of bins</label>
+        <input id="bin-count" type="number" min="1" max="100" step="1" value="1">
+      </div>
+    </div>
+    <small>Maximum 10,000 successful model downloads per run. Bin count cannot exceed the run target.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Files</strong></legend>
+    <label for="max-size">Maximum file size (MiB)</label>
+    <input id="max-size" type="number" min="1" max="100" step="1" value="5">
+    <small>Files must be strictly smaller than this limit. The collector chooses the smallest eligible file among the types selected below.</small>
+    <p><strong>Types to consider</strong></p>
+    <label class="check-label"><input type="checkbox" name="file-type" value="3mf" checked> 3MF <span class="file-type-description">mesh; can include colors and materials</span></label>
+    <label class="check-label"><input type="checkbox" name="file-type" value="stl" checked> STL <span class="file-type-description">triangle mesh</span></label>
+    <label class="check-label"><input type="checkbox" name="file-type" value="step" checked> STEP <span class="file-type-description">usually solid or surface CAD geometry</span></label>
+    <label class="check-label"><input type="checkbox" name="file-type" value="stp" checked> STP <span class="file-type-description">same STEP format, alternate extension</span></label>
+    <label class="check-label"><input type="checkbox" name="file-type" value="fcstd" checked> FreeCAD (FCStd) <span class="file-type-description">editable FreeCAD document</span></label>
+    <label class="check-label"><input type="checkbox" name="file-type" value="obj" checked> OBJ <span class="file-type-description">polygon mesh</span></label>
+    <small>Only model/CAD files are listed; image formats are excluded. At least one type must be selected.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Save location</strong></legend>
+    <label for="folder">Destination subfolder</label>
+    <input id="folder" type="text" placeholder="printables">
+    <small>Relative to Firefox’s configured download location. For example, “printables/models” saves into that nested folder. Leave blank to use the download location itself.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Distance between selected models</strong></legend>
+    <div class="row">
+      <div><label for="min-distance">Minimum result cards</label><input id="min-distance" type="number" min="1" max="7" step="1" value="2"></div>
+      <div><label for="max-distance">Maximum result cards</label><input id="max-distance" type="number" min="2" max="15" step="1" value="7"></div>
+    </div>
+    <small>After the first selection, advance this many result cards in the listing before choosing the next model. Range: 1–15.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Timing presets</strong></legend>
+    <small>Recommended: Hasty Human. Click a preset to fill the timing fields. Changes are not saved until you click Save settings.</small>
+    <div class="pace-presets" aria-label="Timing presets, fastest to slowest">
+      <button class="pace-preset" type="button" data-preset="squirrel" aria-label="Speedy Squirrel preset">
+        <span class="pace-icon" aria-hidden="true">🐿️</span><span class="pace-name">Speedy Squirrel</span><span class="pace-timing">1–2s · bins 2–4s</span>
+      </button>
+      <button class="pace-preset" type="button" data-preset="cat" aria-label="Crazy Cat preset">
+        <span class="pace-icon" aria-hidden="true">🐈</span><span class="pace-name">Crazy Cat</span><span class="pace-timing">2–4s · bins 4–8s</span>
+      </button>
+      <button class="pace-preset" type="button" data-preset="human" aria-label="Hasty Human preset">
+        <span class="pace-icon" aria-hidden="true">🧍</span><span class="pace-name">Hasty Human</span><span class="pace-timing">4–8s · bins 8–16s</span>
+      </button>
+      <button class="pace-preset" type="button" data-preset="turtle" aria-label="Tranquil Turtle preset">
+        <span class="pace-icon" aria-hidden="true">🐢</span><span class="pace-name">Tranquil Turtle</span><span class="pace-timing">8–16s · bins 16–32s</span>
+      </button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Normal wait between models</strong></legend>
+    <div class="row">
+      <div><label for="min-delay">Minimum seconds</label><input id="min-delay" type="number" min="1" max="99" step="1" value="4"></div>
+      <div><label for="max-delay">Maximum seconds</label><input id="max-delay" type="number" min="4" max="100" step="1" value="8"></div>
+    </div>
+    <small>Each wait is drawn from a bounded normal distribution: most waits are near the midpoint, and none fall outside the configured range.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Break between bins</strong></legend>
+    <div class="row">
+      <div><label for="min-bin-break">Minimum seconds</label><input id="min-bin-break" type="number" min="1" max="99" step="1" value="8"></div>
+      <div><label for="max-bin-break">Maximum seconds</label><input id="max-bin-break" type="number" min="8" max="100" step="1" value="16"></div>
+    </div>
+    <small>One bounded normal delay is used at each bin boundary instead of the normal between-model delay.</small>
+  </fieldset>
+
+  <fieldset>
+    <legend><strong>Toolbar icon colors</strong></legend>
+    <div class="icon-color-example"><img id="running-icon-example" src="icons/printables-orange.svg" alt="Orange icon"> running</div>
+    <div class="icon-color-example"><img id="stopped-icon-example" src="icons/printables-green.svg" alt="Green icon"> stopped</div>
+    <label class="check-label"><input type="checkbox" id="invert-icon-colors"> Invert colors</label>
+  </fieldset>
+
+  <p id="estimate" aria-live="polite">Estimated wait time: —</p>
+  <small id="bin-summary">Bins: 1; Bin size: 10 models.</small>
+  <small>The estimate covers configured waits only; download and page loading time varies.</small>
+  <button id="reset" type="button">Reset to defaults</button>
+
+  <button id="save">Save settings</button><span id="status" role="status"></span>
+  <script src="options.js"></script>
+</body>
+</html>

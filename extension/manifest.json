@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "name": "Printables Thing Collector",
+  "version": "0.1.0",
+  "description": "A personal experiment for discovering and saving a few models from filtered Printables results.",
+  "icons": { "48": "icons/printables-green.svg" },
+  "permissions": [
+    "downloads",
+    "storage",
+    "tabs",
+    "https://www.printables.com/*",
+    "https://api.printables.com/*",
+    "https://files.printables.com/*"
+  ],
+  "browser_action": {
+    "default_title": "Printables Thing Collector",
+    "default_icon": "icons/printables-green.svg",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.printables.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "printables-thing-collector@local"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printables Thing Collector</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { background: Canvas; color: CanvasText; }
+    body { width: 340px; margin: 14px; font: 14px sans-serif; }
+    label { display: block; margin: 10px 0 4px; }
+    input { box-sizing: border-box; width: 100%; padding: 6px; }
+    button { margin: 10px 6px 0 0; padding: 7px 10px; }
+    button.is-primary { background: #299447; border: 1px solid #207638; color: white; font-weight: 700; }
+    button.is-active { background: #e27546; border: 1px solid #b8532b; color: white; font-weight: 700; }
+    #start-wrap { display: inline-block; }
+    #start:disabled { pointer-events: none; }
+    #tab-note { margin: 4px 0 0; font-size: 11px; line-height: 1.25; }
+    #folder-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    #folder-row #folder-stats { flex: 1; min-width: 0; margin: 0; }
+    #open-folder { flex: none; margin: 0; white-space: nowrap; }
+    #run-info, #settings { display: grid; grid-template-columns: 124px minmax(0, 1fr); column-gap: 8px; row-gap: 4px; }
+    #run-info { margin-top: 12px; }
+    #settings-details { margin-top: 8px; }
+    #settings-details summary { cursor: pointer; color: GrayText; }
+    #settings { margin-top: 7px; }
+    #settings-details { margin-top: 10px; padding-top: 8px; border-top: 1px solid GrayText; }
+    .info-label { color: GrayText; }
+    .info-value { overflow-wrap: anywhere; }
+    .status-running-orange { color: #e27546; font-weight: 700; }
+    .status-running-green { color: #299447; font-weight: 700; }
+    .status-stopped-orange, .status-finished-orange { color: #299447; font-weight: 700; }
+    .status-stopped-green, .status-finished-green { color: #e27546; font-weight: 700; }
+    #folder-stats { margin-top: 9px; white-space: pre-wrap; }
+    #folder-stats .stats-value { color: CanvasText; font-weight: 700; }
+    .hint { color: GrayText; font-size: 12px; line-height: 1.4; }
+    a { color: LinkText; }
+  </style>
+</head>
+<body>
+  <strong>Printables Thing Collector</strong>
+  <p class="hint">Open <a href="https://www.printables.com/model?hideAiGenerated=1&amp;hidePoliticalContent=1" target="_blank" rel="noopener">printables.com/model</a>, set your search and filters, then start here. Leave the results tab open; switching tabs when started is fine. Set Firefox to download automatically.</p>
+  <span id="start-wrap" title="Open a Printables results tab to enable Start"><button id="start">Start</button></span><button id="stop">Stop</button><button id="options">Options</button>
+  <p id="tab-note" class="hint" hidden>Start needs a Printables results tab.</p>
+  <div id="run-info" aria-live="polite"></div>
+  <div id="folder-row"><div id="folder-stats" class="hint">Reading history…</div><button id="open-folder" type="button" title="Open destination folder" aria-label="Open destination folder" disabled>Open</button></div>
+  <details id="settings-details" open><summary>Settings</summary><div id="settings" class="hint">Loading settings…</div></details>
+  <script src="popup.js"></script>
+</body>
+</html>

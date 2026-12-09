@@ -1,0 +1,14 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Firefox/WebExtension build output
+web-ext-artifacts/
+*.xpi
+*.zip
+dist/
